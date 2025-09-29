@@ -1,0 +1,20 @@
+# Updated config for 32x32 image training
+
+image_size: 32
+num_channels: 128
+num_res_blocks: 1
+channel_mult: "1,2,2"          # 32x32 → 16x16 → 8x8
+learn_sigma: False
+class_cond: False
+use_checkpoint: False
+attention_resolutions: 8       # Apply attention at 8x8 resolution
+num_heads: 4
+num_head_channels: 64
+num_heads_upsample: -1
+use_scale_shift_norm: True
+dropout: 0.0
+resblock_updown: True
+use_fp16: False
+use_new_attention_order: False
+
+model_path: "log/run_2025-06-18_18-42-11/checkpoints/model_epoch_100.pth" #"log/run_2025-03-31_21-50-26/checkpoints/model_epoch_100.pth" #"log/run_2025-05-03_15-36-46/checkpoints/model_epoch_100.pth" # # models/ffhq_10m.pt

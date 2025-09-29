@@ -1,0 +1,91 @@
+# -------- Experiment -------- #
+experiment:
+  name: contrastive
+  output_root: logs_supcon_align_sep18          # top-level output dir
+  seed: 1337
+
+# Use "cuda:6", "cuda:0", or "cpu"
+device: "cuda:3"
+
+# -------- Paths -------- #
+paths:
+  train_h5: datasets/Full_HouseExpo_Data/train
+  val_h5:   datasets/Full_HouseExpo_Data/val
+
+# -------- Data -------- #
+data:
+  batch_size: 496
+  num_workers: 8
+  pin_memory: true
+  num_pos_per_floor: 7
+  enable_rotate_flip: true
+  enable_traj_dropout: true
+  traj_dropout_range: [0.05, 0.10]
+
+  # VP-style noise for floors
+  enable_vp_floor_noise: false
+  vp_noise_prob: 0.20
+  vp_T: 1000
+  vp_T_max: 300
+  vp_beta_start: 1.0e-5
+  vp_beta_end: 5.0e-4
+
+# -------- Model -------- #
+model:
+  encoder: ViTEncoder64       # (kept for clarity; we import ViTEncoder64 below)
+  f_in_channels: 1
+  t_in_channels: 1
+  embed_dim: 256
+
+# -------- Loss / Guidance -------- #
+loss:
+  lambda_supcon: 1.0
+  lambda_align:  1.0
+  lambda_uni:    0.0
+  lambda_t2f:    0.5
+  alpha:         1.0
+  weight_as_one: true
+  temperature:   0.08
+  learn_temperature: true
+  tau_min: 0.01       # lower bound for tau
+  tau_max: 0.15        # upper bound for tau
+  lr_temperature: 1.0e-4
+  uni_t: 4.0
+
+# -------- Train -------- #
+train:
+  epochs: 1500
+  save_images: false
+  grad_clip: 1.0
+  resume_path: null           # or "path/to/checkpoint.pth"
+
+# -------- Optimizer -------- #
+optim:
+  name: adamw
+  lr: 1.0e-4 # 5.0e-3
+  weight_decay: 0.05
+
+# -------- Scheduler -------- #
+sched:
+  warmup_ratio: 0.015
+  eta_min: 0.0
+  cosine_T_max_multiplier: 1.0   # T_max = multiplier * total_steps
+
+  # ---- loss schedulers ---- #
+  loss_schedule_mode: supcon_then_align # align_then_supcon or supcon_then_align or none
+  loss_schedule_E: 100 # epoch to begin ramp
+  loss_schedule_ramp: 30 # ramp length in epochs
+
+  # Option 1 (align_then_supcon) extras
+  align_tail: 0.75
+  lambda_uni_after: 0.0
+
+  # NEW: SupCon tail (works with any mode, including 'none')
+  supcon_tail: 0.5            # final SupCon weight after decay (e.g., from 1.0 -> 0.3)
+  supcon_tail_start: 100       # epoch to begin tail
+  supcon_tail_ramp: 30         # epochs to ramp to tail (0 = step change)
+
+
+# -------- Logging -------- #
+logging:
+  flush_secs: 10

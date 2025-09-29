@@ -1,0 +1,44 @@
+# posterior_sampling_config.yaml
+data:
+  name: HouseExpo
+  root: ./neural_astar/HouseExpo_resized/check
+
+measurement:
+  operator:
+    name: neural_a*
+  
+  noise: 
+    name: gaussian
+    sigma: 0.01
+
+conditioning:
+  method: ps_md_contra
+  params:
+    optimizer: sgd #adam
+
+    # ---- Gate for turning measurement guidance OFF ----
+    opt_enabled: true
+    opt_stop_at: 0.90            # fraction (0<val<=1) OR absolute step (>1)
+    # (Back-compat still works if you prefer: opt_stop_frac: 0.7 or opt_stop_step: 700)
+
+    # ---- Adam hyperparameters ----
+    adam_lr: 0.007 #0.011 first one was 0.009
+    adam_beta1: 0.87 #0.85
+    adam_beta2: 0.99 #0.92
+    adam_eps: 1e-6
+
+    # ---- Cooldown window (fractional start/end) ----
+    adam_cooldown: true
+    adam_cooldown_type: cosine
+    adam_cooldown_start_at: 0.65  # start ramp at 50% of total steps
+    adam_cooldown_end_at: 0.90     # end ramp at 70% (reaches eta_min here)
+    adam_eta_min_factor: 0.00001     # reach zero LR by the end of the window
+
+    # (Optional but recommended if your sampler doesn't expose step count)
+    # For DDPM use 1000, for DDIM use 50
+    # adam_total_steps: 1000
+
+    # SGD step (ignored since optimizer=adam)
+    scale: 1.0
+    #int_weight is 0.00075 
+

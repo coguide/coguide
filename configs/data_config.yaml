@@ -1,0 +1,37 @@
+# dataset:
+#   train_root: "./data/HouseExpo_resized/train"  # Path to the training dataset folder
+#   val_root: "./data/HouseExpo_resized/validation"  # Path to the validation dataset folder
+#   image_size: 64  # Resize images to this resolution
+#   channels: 3  # Number of channels (3 for RGB, 1 for grayscale)
+#   num_workers: 4  # Number of workers for DataLoader
+#   batch_size: 16  # Batch size for training and validation
+
+# augmentations:
+#   random_crop: True  # Apply random cropping
+  # random_flip: True  # Apply horizontal flipping
+#   normalize:
+#     mean: [0.5, 0.5, 0.5]  # Mean for normalization
+#     std: [0.5, 0.5, 0.5]  # Standard deviation for normalization
+
+# data:
+#   name: "ffhq"  # Dataset name registered in your code
+#   train_root: "./neural_astar/HouseExpo_resized/train" #"./data/MapDiffusion_Dataset_no_reshape_split/train"  # Path to training dataset folder
+#   val_root: "./neural_astar/HouseExpo_resized/val" #"./data/MapDiffusion_Dataset_no_reshape_split/val"  # Path to validation dataset folder
+#   batch_size: 64  # Batch size for training and validation
+#   num_workers: 4  # Number of workers for DataLoader
+
+data:
+  name: "ffhq"  # Dataset name registered in your code
+  train_root: "./data/MapDiffusion_Dataset_no_reshape_split/train"  # Path to training dataset folder
+  val_root: "./data/MapDiffusion_Dataset_no_reshape_split/val"  # Path to validation dataset folder
+  batch_size: 64  # Batch size for training and validation
+  num_workers: 4  # Number of workers for DataLoader
+
+# For Mazes to test NA* on their own shit
+# # data:
+#   name: "ffhq"  # Dataset name registered in your code
+#   train_root: "./neural_astar/neural-astar/planning-datasets/data/mpd/original/mazes/train_val_combined"  # Path to training dataset folder
+#   val_root: "./neural_astar/neural-astar/planning-datasets/data/mpd/original/mazes/test"  # Path to validation dataset folder
+#   batch_size: 64  # Batch size for training and validation
+#   num_workers: 4  # Number of workers for DataLoader
+

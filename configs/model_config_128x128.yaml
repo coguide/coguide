@@ -1,0 +1,20 @@
+# Defaults for image training. Using Amazon 128x128 data
+
+image_size: 128 #64  # 256
+num_channels: 256 #128
+num_res_blocks: 1
+channel_mult: ""
+learn_sigma: False #True
+class_cond: False
+use_checkpoint: False
+attention_resolutions: 16
+num_heads: 4
+num_head_channels: 64
+num_heads_upsample: -1
+use_scale_shift_norm: True
+dropout: 0.0
+resblock_updown: True
+use_fp16: False
+use_new_attention_order: False
+
+# model_path: "log/run_2025-05-03_15-36-46/checkpoints/model_epoch_100.pth" #"log/run_2025-03-31_21-50-26/checkpoints/model_epoch_100.pth" # models/ffhq_10m.pt
